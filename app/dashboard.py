@@ -16,7 +16,7 @@ DB = Path("data/processed/sales.duckdb")
 REPORT = Path("data/processed/data_quality_report.json")
 REJECTED = Path("data/processed/rejected_rows.csv")
 
-st.set_page_config(page_title="FMCG Sales Insights", page_icon="📊", layout="wide")
+st.set_page_config(page_title="FMCG Sales Insights", layout="wide")
 
 inject_theme()
 
@@ -62,7 +62,7 @@ sales = load_table("SELECT * FROM sales_clean")
 sales["date"] = pd.to_datetime(sales["date"])
 
 # ---------------- Header + headline insights (from SQL marts) ----------------
-hero("📊 FMCG Sales Insights",
+hero("FMCG Sales Insights",
      "Automated pipeline: synthetic FMCG sales → cleaning & validation → SQL marts → dashboard. All data is simulated.")
 
 mix = load_table("SELECT * FROM mart_channel_mix_quarterly WHERE channel = 'E-commerce' ORDER BY quarter")
