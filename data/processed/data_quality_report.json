@@ -1,0 +1,11 @@
+{
+  "rows_raw": 105790,
+  "duplicates_removed": 526,
+  "region_labels_standardized": 2074,
+  "region_missing_filled": 1052,
+  "rejected_invalid_date": 0,
+  "rejected_negative_units": 202,
+  "rejected_revenue_outliers": 102,
+  "rows_clean": 104960,
+  "clean_pct": 99.22
+}
