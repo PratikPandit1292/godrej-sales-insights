@@ -1,0 +1,9 @@
+sku_id,sku_name,category,revenue,units,revenue_share_pct,revenue_rank
+SKU006,Mosquito Liquid Refill,Home Insecticide,7610008.0,96402.0,18.5,1
+SKU008,Liquid Handwash 200ml,Hand Wash,6491786.0,70731.0,15.8,2
+SKU007,Room Freshener 250ml,Air Freshener,5785608.0,52056.0,14.1,3
+SKU005,Mosquito Coil 10pk,Home Insecticide,5416000.0,129812.0,13.2,4
+SKU001,Bath Soap Citrus 100g,Soap,4515177.0,139093.0,11.0,5
+SKU003,Hair Colour Black 50ml,Hair Colour,4348613.0,62533.0,10.6,6
+SKU002,Bath Soap Herbal 100g,Soap,3847483.0,109045.0,9.4,7
+SKU004,Hair Colour Brown 50ml,Hair Colour,3076076.0,41418.0,7.5,8
