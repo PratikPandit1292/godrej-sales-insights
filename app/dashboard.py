@@ -3,6 +3,8 @@ import calendar
 import html
 import inspect
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import duckdb
@@ -16,13 +18,32 @@ DB = Path("data/processed/sales.duckdb")
 REPORT = Path("data/processed/data_quality_report.json")
 REJECTED = Path("data/processed/rejected_rows.csv")
 
-st.set_page_config(page_title="FMCG Sales Insights", layout="wide")
+st.set_page_config(page_title="FMCG Sales Insights", page_icon="📊", layout="wide")
 
 inject_theme()
 
-if not DB.exists():
-    st.error("Database not found. Run `python src\\clean.py` and then `python src\\analyze.py`.")
-    st.stop()
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def ensure_database():
+    """Fresh machine (e.g. Streamlit Cloud): build the DuckDB file from the raw CSV."""
+    if DB.exists():
+        return
+    steps = []
+    if not (ROOT / "data" / "raw" / "sales_raw.csv").exists():
+        steps.append("src/generate_data.py")
+    steps += ["src/clean.py", "src/analyze.py"]
+    with st.spinner("First run: building the database from raw data (about 10 seconds)..."):
+        for script in steps:
+            result = subprocess.run([sys.executable, script], cwd=ROOT,
+                                    capture_output=True, text=True)
+            if result.returncode != 0:
+                st.error(f"Pipeline step failed: {script}")
+                st.code(result.stderr[-2000:])
+                st.stop()
+
+
+ensure_database()
 
 
 # Newer Streamlit versions use width="stretch"; older ones use use_container_width.
@@ -62,7 +83,7 @@ sales = load_table("SELECT * FROM sales_clean")
 sales["date"] = pd.to_datetime(sales["date"])
 
 # ---------------- Header + headline insights (from SQL marts) ----------------
-hero("FMCG Sales Insights",
+hero("📊 FMCG Sales Insights",
      "Automated pipeline: synthetic FMCG sales → cleaning & validation → SQL marts → dashboard. All data is simulated.")
 
 mix = load_table("SELECT * FROM mart_channel_mix_quarterly WHERE channel = 'E-commerce' ORDER BY quarter")
