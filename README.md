@@ -4,15 +4,19 @@ An automated analytics pipeline for a simulated FMCG business: **synthetic sales
 
 [![pipeline](https://github.com/PratikPandit1292/godrej-sales-insights/actions/workflows/pipeline.yml/badge.svg)](https://github.com/PratikPandit1292/godrej-sales-insights/actions/workflows/pipeline.yml)
 
-**Live demo:** https://YOUR-APP-NAME.streamlit.app  
+**Live demo:** https://godrej-sales-insights-nel2hhehbp6p2fffjpwhkw.streamlit.app/  
 > All data is simulated. No real company data is used.
 
-![Overview tab](docs/screenshots/overview.png)
+
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/channels.png" alt="Channels and regions"></td>
-    <td><img src="docs/screenshots/discounts.png" alt="Discounts and seasonality"></td>
+    <td><img src="docs/Screenshots/Overview.png" alt="Overview-1"></td>
+    <td><img src="docs/Screenshots/Overview-2.png" alt="Overview-2"></td>
+    <td><img src="docs/Screenshots/Channels.png" alt="Channels and regions"></td>
+    <td><img src="docs/Screenshots/Discount.png" alt="Discounts and seasonality"></td>
+    <td><img src="docs/Screenshots/Data-Quality.png" alt="Data-Quality"></td>
+ 
   </tr>
 </table>
 
