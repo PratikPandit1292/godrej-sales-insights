@@ -99,16 +99,25 @@ def llm_brief(f: dict) -> str:
         "point out that the revenue lift is much smaller than the unit lift."
     )
     user = "Facts (simulated data):\n" + json.dumps(f, indent=2)
-    resp = client.chat.completions.create(
-        model=MODEL,
-        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-        temperature=0.3,
-        max_completion_tokens=1500,
-    )
-    text = (resp.choices[0].message.content or "").strip()
-    if not text:
-        raise ValueError("empty response from model")
-    return text
+    extra = {"reasoning_effort": "low"} if MODEL.startswith("openai/gpt-oss") else {}
+    last_problem = "unknown"
+    for _attempt in range(2):
+        resp = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            temperature=0.3,
+            max_completion_tokens=4000,  # reasoning models spend tokens "thinking" first
+            extra_body=extra,
+        )
+        choice = resp.choices[0]
+        text = (choice.message.content or "").strip()
+        if choice.finish_reason == "length":
+            last_problem = "response cut off (token limit)"
+        elif "recommendation" not in text.lower():
+            last_problem = "response incomplete (no Recommendation line)"
+        else:
+            return text
+    raise ValueError(last_problem)
 
 
 def main() -> None:
