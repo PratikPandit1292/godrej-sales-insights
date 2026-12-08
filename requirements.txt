@@ -5,3 +5,4 @@ streamlit
 plotly
 pandera
 pytest
+groq
