@@ -7,6 +7,8 @@ An automated analytics pipeline for a simulated FMCG business: **synthetic sales
 **Live demo:** https://godrej-sales-insights-nel2hhehbp6p2fffjpwhkw.streamlit.app/  
 > All data is simulated. No real company data is used.
 
+Hosted on a free tier. If the app is asleep, click "Yes, get this app back up!" and wait about a minute.
+
 
 
 <table>

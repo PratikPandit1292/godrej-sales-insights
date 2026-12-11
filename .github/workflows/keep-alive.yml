@@ -1,0 +1,75 @@
+name: keep-alive
+
+# Visits the live dashboard in a real browser every 6 hours so Streamlit Community Cloud
+# (which hibernates apps after 12 hours without traffic) keeps it awake.
+# If the app is already asleep, the script clicks the wake-up button.
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install browser
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Visit the app
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          python - <<'EOF'
+          import os
+          import sys
+          import time
+          from playwright.sync_api import sync_playwright
+
+          url = os.environ.get("APP_URL", "").strip()
+          if not url:
+              sys.exit("APP_URL repository variable is not set.")
+
+          MARKER = "FMCG Sales Insights"
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto(url, wait_until="domcontentloaded", timeout=60000)
+              page.wait_for_timeout(8000)
+
+              wake = page.get_by_role("button", name="Yes, get this app back up!")
+              if wake.count():
+                  print("App was asleep - clicking the wake-up button.")
+                  wake.first.click()
+
+              deadline = time.time() + 150
+              found = False
+              while time.time() < deadline and not found:
+                  for frame in page.frames:
+                      try:
+                          if frame.get_by_text(MARKER).count():
+                              found = True
+                              break
+                      except Exception:
+                          pass
+                  if not found:
+                      page.wait_for_timeout(5000)
+
+              browser.close()
+
+          if found:
+              print("App is awake and rendering.")
+          else:
+              sys.exit("App did not render within 150 seconds.")
+          EOF
